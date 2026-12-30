@@ -1,0 +1,4 @@
+# Зібрана програма та установники відтворюються скриптами build.sh і make-installer.sh
+DiskLens.app/
+dist/
+.DS_Store
