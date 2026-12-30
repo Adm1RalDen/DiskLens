@@ -2,6 +2,8 @@
 # Збирає DiskLens.app поруч із цим скриптом.
 set -euo pipefail
 cd "$(dirname "$0")"
+# Номер версії: з файлу VERSION або зі змінної середовища (для перевірки оновлень).
+VERSION="${VERSION:-$(cat VERSION)}"
 APP="DiskLens.app"
 TMP="$(mktemp -d)"
 rm -rf "$APP"
@@ -18,7 +20,7 @@ for s in 16 32 128 256 512; do
 done
 iconutil -c icns "$TMP/AppIcon.iconset" -o "$APP/Contents/Resources/AppIcon.icns"
 
-cat > "$APP/Contents/Info.plist" <<'EOF'
+cat > "$APP/Contents/Info.plist" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
@@ -29,8 +31,8 @@ cat > "$APP/Contents/Info.plist" <<'EOF'
   <key>CFBundleExecutable</key><string>DiskLens</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>1.1</string>
-  <key>CFBundleVersion</key><string>2</string>
+  <key>CFBundleShortVersionString</key><string>$VERSION</string>
+  <key>CFBundleVersion</key><string>$VERSION</string>
   <key>LSMinimumSystemVersion</key><string>14.0</string>
   <key>NSHighResolutionCapable</key><true/>
   <key>NSAppleEventsUsageDescription</key><string>DiskLens просить Finder спорожнити Кошик або перемістити в нього програму.</string>

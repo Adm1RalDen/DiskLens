@@ -222,6 +222,7 @@ struct SettingsTab: View {
                         .controlSize(.small)
                 }
                 .padding(.horizontal, 4)
+                UpdateRow(updater: state.updater).padding(.horizontal, 4)
                 group("Рядок меню та запуск") {
                     Toggle("Показувати значок із вільним місцем у рядку меню", isOn: $showMenuBar)
                     Toggle("Запускати DiskLens під час входу в систему", isOn: Binding(

@@ -122,6 +122,8 @@ enum SelfTest {
         }
 
         // 9. Формат часу.
+        check("порівняння версій", Updater.isNewer("1.10", than: "1.9") && Updater.isNewer("1.2", than: "1.1.9")
+              && !Updater.isNewer("1.2", than: "1.2") && !Updater.isNewer("1.1", than: "1.2"))
         check("формат тривалості", AppState.duration(5) == "5 с" && AppState.duration(130) == "2 хв 10 с")
 
         print(failed == 0 ? "\nУСЕ ГАРАЗД" : "\nПОМИЛОК: \(failed)")

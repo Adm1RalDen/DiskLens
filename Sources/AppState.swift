@@ -100,6 +100,7 @@ final class AppState: ObservableObject {
     let system = SystemModel()
     let auto = AutoCleaner()
     let tools = ToolsModel()
+    let updater = Updater()
 
     /// Великі файли iCloud Drive, які зараз займають місце на диску.
     var iCloudFiles: [Node] {
@@ -148,6 +149,10 @@ final class AppState: ObservableObject {
 
     init() {
         auto.start(space: space)
+        updater.onFound = { [weak self] v in
+            self?.notice = "Доступна версія \(v). Відкрийте «Параметри», щоб оновити."
+        }
+        updater.start()
         if !CommandLine.arguments.contains("--open"), SavedScan.loadMeta() != nil {
             DispatchQueue.main.async { self.loadSaved() }
         }

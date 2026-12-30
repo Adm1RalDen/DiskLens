@@ -3,7 +3,7 @@
 # Збірка універсальна: працює на Mac з Apple Silicon та з Intel.
 set -euo pipefail
 cd "$(dirname "$0")"
-VERSION="1.1"
+VERSION="$(cat VERSION)"
 DIST="dist"
 STAGE="$(mktemp -d)"
 APP="$STAGE/DiskLens.app"
